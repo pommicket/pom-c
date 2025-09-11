@@ -111,12 +111,13 @@ pom_load(const char *filename,
 POM__MUST_USE_R;
 
 #ifndef POM_NO_STDIO
-/// Load configuration from a `FILE *`.
+/// Load configuration from a `FILE *`, which should be opened in binary mode.
 ///
 /// On success, a configuration is returned and `*error` is set to `NULL`
 /// if `error` is not `NULL`.
 ///
-/// On failure, `NULL` is returned, and `*error` is filled out if `error` is not `NULL`,
+/// On failure, `NULL` is returned, and `*error` is filled out if `error` is not `NULL`
+/// (or set to `NULL` if no memory is available),
 /// in which case it must be freed with `free`.
 ///
 /// `filename` is only used for errors.
@@ -130,7 +131,8 @@ POM__MUST_USE_R;
 /// On success, a configuration is returned and `*error` is set to `NULL`
 /// if `error` is not `NULL`.
 ///
-/// On failure, `NULL` is returned, and `*error` is filled out if `error` is not `NULL`,
+/// On failure, `NULL` is returned, and `*error` is filled out if `error` is not `NULL`
+/// (or set to `NULL` if no memory is available),
 /// in which case it must be freed with `free`.
 POM__MUST_USE_L
 pom_conf *
