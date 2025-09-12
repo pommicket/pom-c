@@ -11,4 +11,10 @@ int main(int argc, char **argv) {
 		free(error);
 		return EXIT_FAILURE;
 	}
+	const pom_item *item;
+	pom_item_iter *iter = NULL;
+	while ((item = pom_conf_next_item(conf, &iter))) {
+	    printf("Key: %s, Value: %s\n", item->key, item->value);
+	}
+	pom_conf_free(conf);
 }
