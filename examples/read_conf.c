@@ -21,8 +21,8 @@ int main(int argc, char **argv) {
 	}
 	const pom_item *item;
 	pom_item_iter *iter = NULL;
-	while ((item = pom_conf_next_item(conf, &iter))) {
-		printf("Key: %s, Value: %s\n", item->key, item->value);
+	while ((item = pom_conf_next_item(pom_conf_section(conf, "number"), &iter))) {
+		printf("Number: %s, Value: %s\n", item->key, item->value);
 	}
 	pom_unread_key_iter *unread = NULL;
 	const char *key;
