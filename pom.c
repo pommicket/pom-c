@@ -331,7 +331,7 @@ parser_read_to_buf(struct parser *parser, bool skip_bom) {
 				utf8_state = UTF8_STATE_2CONT_LT_A0;
 			} else if (byte < 0xF0) {
 				// 3-byte sequence
-				utf8_state = UTF8_STATE_3CONT;
+				utf8_state = UTF8_STATE_2CONT;
 			} else if (byte == 0xF0) {
 				// 4-byte sequence; must check for overlongness
 				utf8_state = UTF8_STATE_3CONT_GTEQ_90;
