@@ -2,8 +2,13 @@
    	bar = 10
 # testing
 
-
+Hello = 5
 
 	# here's another comment
 [jibjabjobdsfajkha]
 	win = yes
+
+[number]
+	one = 1
+[]
+thing=yup
