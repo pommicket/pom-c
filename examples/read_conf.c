@@ -8,12 +8,7 @@ int main(int argc, char **argv) {
 	pom_error *error;
 	pom_conf *conf = pom_load_path(argc >= 2 ? argv[1] : "conf.pom", &error);
 	if (!conf) {
-		char *string = pom_error_to_string(error);
-		for (char *s=string; *s; s++)
-			if (*s >= 'a' && *s <= 'z')
-				*s += 'A' - 'a';
-		printf("%s\n",string);
-		free(string);
+		pom_error_print(error);
 		free(error);
 		return EXIT_FAILURE;
 	}
