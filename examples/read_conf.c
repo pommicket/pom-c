@@ -21,15 +21,8 @@ int main(int argc, char **argv) {
 		free(error);
 		return EXIT_FAILURE;
 	}
-	pom_item_iter *iter = NULL;
-	const pom_item *item;
 	pom_conf_merge(conf,pom_conf_section(conf2,"j"));
-	while ((item = pom_conf_next_item(conf, &iter))) {
-		printf("Key: %s, Value: %s\n", item->key, item->value);
-		const char *file; uint64_t line;
-		pom_conf_location(conf,item->key,&file,&line);
-		printf("   Defined at %s:%" PRIu64 "\n",file,line);
-	}
+	pom_conf_print(conf);
 	pom_conf_free(conf);
 	pom_conf_free(conf2);
 }
