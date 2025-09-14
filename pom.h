@@ -6,7 +6,9 @@
 /// Of course, you should not free or \ref pom_conf_merge into
 /// a configuration while another thread is using it.
 ///
-/// Other than that, all these functions are fully thread-safe
+/// \ref pom_set_error_language is not thread-safe — see its documentation for more notes.
+///
+/// Otherwise, libpom is fully thread-safe
 /// provided that C11 atomics are available
 /// (`__STDC_VERSION__ >= 201112L && !defined(__STDC_NO_ATOMICS__)`).
 /// But beware of race conditions when using \ref pom_conf_next_unread_key
@@ -92,6 +94,18 @@ typedef struct pom_item {
 	/// The line number where the key was defined.
 	uint64_t line;
 } pom_item;
+
+/// Set language for error messages.
+///
+/// This function is **not** thread-safe. Ensure synchronization between calling
+/// this and any functions which can return errors.
+///
+/// If `lang` is `NULL` or unrecognized, the default of `"en-US"` will be used.
+///
+/// Currently supported languages:
+///
+/// - `en-US`
+void pom_set_error_language(const char *lang);
 
 /// Load a configuration using a `read`-like function.
 ///
