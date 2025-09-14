@@ -13,9 +13,9 @@ int main(int argc, char **argv) {
 		free(error);
 		return EXIT_FAILURE;
 	}
-	int64_t value;
-	const char *s = pom_conf_get_int(conf, "number.best", &value);
-	printf("%" PRId64 "\n", value);
+	double value;
+	const char *s = pom_conf_get_float_or_default(conf, "number.best", &value, 3.6);
+	printf("%f\n", value);
 	if (s) printf(" -> %s\n",s);
 	pom_conf_print(conf);
 	pom_conf_free(conf);
