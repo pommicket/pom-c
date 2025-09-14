@@ -105,7 +105,8 @@ typedef struct pom_item {
 /// Currently supported languages:
 ///
 /// - `en-US`
-void pom_set_error_language(const char *lang);
+void
+pom_set_error_language(const char *lang);
 
 /// Load a configuration using a `read`-like function.
 ///

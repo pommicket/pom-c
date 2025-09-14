@@ -1,2 +1,4 @@
-[number]
-best = "2"
+things = "ten,
+	great\,things,
+	i\\really,
+	love"

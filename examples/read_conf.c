@@ -13,10 +13,11 @@ int main(int argc, char **argv) {
 		free(error);
 		return EXIT_FAILURE;
 	}
-	double value;
-	const char *s = pom_conf_get_float_or_default(conf, "number.best", &value, 3.6);
-	printf("%f\n", value);
-	if (s) printf(" -> %s\n",s);
+	char **list = pom_conf_get_list(conf, "things");
+	for (size_t i = 0; list[i]; i++) {
+		printf("%s\n",list[i]);
+	}
+	free(list);
 	pom_conf_print(conf);
 	pom_conf_free(conf);
 }
