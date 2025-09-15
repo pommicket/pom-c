@@ -1,6 +1,6 @@
 /doc
-/debug
-/release
+/Debug
+/Release
 /.cache
 build*
 compile_commands.json

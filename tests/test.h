@@ -1,6 +1,5 @@
 #include <pom.h>
 
-
 #if __GNUC__ >= 6
 #define ATTRIBUTE_PRINTF(fmt, args) __attribute__ ((format(printf, fmt, args)))
 #else
@@ -14,6 +13,8 @@
 #endif
 
 void test_fail(PRINTF_FORMAT_STRING const char *, ...) ATTRIBUTE_PRINTF(1, 2);
-void test_parsing(const char *test_dir);
-void test_errors(const char *test_dir);
-void test_location(const char *test_dir);
+void test_parsing(void);
+void test_errors(void);
+void test_location(void);
+char **list_dir(const char *dir, const char *suffix);
+void free_listing(char **listing);
