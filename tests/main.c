@@ -65,6 +65,7 @@ int main(int argc, char **argv) {
 	test_parsing();
 	test_errors();
 	test_location();
+	test_interpretation();
 	if (any_failure) {
 		fprintf(stderr, "\x1b[1m\x1b[91mSome tests failed.\x1b[0m\n");
 		return EXIT_FAILURE;

@@ -2,7 +2,7 @@
 #include <string.h>
 #include <inttypes.h>
 
-#include "pom.h"
+#include <pom.h>
 
 int main(int argc, char **argv) {
 	pom_error *error;

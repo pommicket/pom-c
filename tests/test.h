@@ -16,5 +16,6 @@ void test_fail(PRINTF_FORMAT_STRING const char *, ...) ATTRIBUTE_PRINTF(1, 2);
 void test_parsing(void);
 void test_errors(void);
 void test_location(void);
+void test_interpretation(void);
 char **list_dir(const char *dir, const char *suffix);
 void free_listing(char **listing);
