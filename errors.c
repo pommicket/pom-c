@@ -1,8 +1,4 @@
 #include <inttypes.h>
-#include <assert.h>
-#include <string.h>
-
-static char error_language[32];
 
 enum error_id {
 	ERROR_HEADER,
