@@ -33,6 +33,7 @@ void test_errors(const char *test_dir) {
 			free(conf_path);
 		}
 	}
+	closedir(dir);
 	free(errors_dir);
 //	pom_conf *conf = pom_load_path("../tests");
 }

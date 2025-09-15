@@ -63,5 +63,6 @@ void test_parsing(const char *test_dir) {
 			free(flat_path);
 		}
 	}
+	closedir(dir);
 	free(parsing_dir);
 }

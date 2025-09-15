@@ -25,6 +25,7 @@ int main(int argc, char **argv) {
 	const char *test_dir = argc == 2 ? argv[1] : "../tests";
 	test_parsing(test_dir);
 	test_errors(test_dir);
+	test_location(test_dir);
 	if (any_failure) {
 		fprintf(stderr, "\x1b[1m\x1b[91mSome tests failed.\x1b[0m\n");
 		return EXIT_FAILURE;

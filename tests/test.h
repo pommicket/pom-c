@@ -16,3 +16,4 @@
 void test_fail(PRINTF_FORMAT_STRING const char *, ...) ATTRIBUTE_PRINTF(1, 2);
 void test_parsing(const char *test_dir);
 void test_errors(const char *test_dir);
+void test_location(const char *test_dir);

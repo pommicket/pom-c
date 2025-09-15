@@ -4,5 +4,5 @@ project('pom', 'c',
 library('pom', 'pom.c')
 static_lib = static_library('pom', 'pom.c')
 tests = executable('tests', 'tests/main.c', 'tests/parsing.c',
-	'tests/errors.c', link_with: [static_lib])
+	'tests/errors.c', 'tests/location.c', link_with: [static_lib])
 test('tests', tests)
