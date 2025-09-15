@@ -21,6 +21,7 @@ enum error_id {
 	ERROR_INVALID_LINE,
 	ERROR_EMPTY_KEY,
 	ERROR_REDEFINITION,
+	ERROR_NO_CLOSING_QUOTE,
 	ERROR_COUNT,
 };
 
@@ -41,6 +42,7 @@ static const char *const error_messages_en[ERROR_COUNT] = {
 	[ERROR_INVALID_LINE] = "Line should start with [ or contain =",
 	[ERROR_EMPTY_KEY] = "Expected key name before =",
 	[ERROR_REDEFINITION] = "Re-definition of %s (previously defined on line %" PRIu64 ")",
+	[ERROR_NO_CLOSING_QUOTE] = "Missing closing %c",
 };
 
 
@@ -61,6 +63,7 @@ static const char *const error_messages_fr[ERROR_COUNT] = {
 	[ERROR_INVALID_LINE] = "Ligne devrait commençant par [ ou contenir =",
 	[ERROR_EMPTY_KEY] = "Nom de clé devrait précéder =",
 	[ERROR_REDEFINITION] = "Redéfinition de %s (définition précédente à ligne %" PRIu64 ")",
+	[ERROR_NO_CLOSING_QUOTE] = "Aucun %c fermant",
 };
 
 static struct {

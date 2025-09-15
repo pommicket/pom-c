@@ -9,7 +9,7 @@ void test_parsing(const char *test_dir) {
 	sprintf(parsing_dir, "%s/parsing", test_dir);
 	DIR *dir = opendir(parsing_dir);
 	if (!dir) {
-		test_fail("Couldn't open test directory %s", test_dir);
+		test_fail("Couldn't open test directory %s", parsing_dir);
 		return;
 	}
 	struct dirent *ent;
@@ -64,5 +64,4 @@ void test_parsing(const char *test_dir) {
 		}
 	}
 	free(parsing_dir);
-//	pom_conf *conf = pom_load_path("../tests");
 }
