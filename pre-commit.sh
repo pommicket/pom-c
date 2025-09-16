@@ -3,7 +3,7 @@
 # Ensure no doxygen errors
 which doxygen >/dev/null 2>/dev/null && { doxygen || exit 1; }
 
-make -j`nproc` test
+make -j`nproc` test || exit 1
 
 if [ "$NO_TIDY" = '' ] && \
 	which clang-tidy >/dev/null && \
