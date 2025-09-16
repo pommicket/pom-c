@@ -5,9 +5,11 @@ which doxygen >/dev/null 2>/dev/null && { doxygen || exit 1; }
 
 make -j`nproc` test || exit 1
 
-if [ "$NO_TIDY" = '' ] && \
-	which clang-tidy >/dev/null && \
-	git diff --name-status HEAD -- pom.c | grep -q 'M\s*pom.c'; then
-	echo 'Running clang-tidy...'
-	clang-tidy pom.c || exit 1
+if [ "$NO_TIDY" = '' ] && which clang-tidy >/dev/null; then
+	for file in pom.c cpp/pom.cpp; do
+		if git diff --name-status HEAD -- $file | grep -q 'M\s*'"$file"; then
+			echo "clang-tidy $file..."
+			clang-tidy $file || exit 1
+		fi
+	done
 fi

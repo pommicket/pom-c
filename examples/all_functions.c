@@ -150,6 +150,7 @@ int main(void) {
 			printf("\t%s: %s\n", item->key, item->value);
 	}
 
+	// iterate over all the keys which haven't been accessed directly
 	pom_unread_key_iter *unread_iter = NULL;
 	const char *unread;
 	while ((unread = pom_conf_next_unread_key(copy, &unread_iter))) {

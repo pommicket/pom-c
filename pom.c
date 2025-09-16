@@ -1270,6 +1270,7 @@ pom_load_path(const pom_settings *psettings, const char *path, pom_error **error
 
 void
 pom_conf_free(pom_conf *conf) {
+	if (!conf) return;
 	conf_free(conf->main);
 }
 
