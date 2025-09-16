@@ -28,6 +28,25 @@ add_executable(example_all_functions examples/all_functions.c)
 target_include_directories(example_all_functions PRIVATE .)
 target_link_libraries(example_all_functions pom)
 
+
 # Installation
 install(TARGETS pom pom-shared DESTINATION lib)
 install(FILES pom.h DESTINATION include)
+
+if (BUILD_CXX)
+
+    # C++ library
+    add_library(pom++ STATIC cpp/pom.cpp)
+    add_library(pom++-shared SHARED cpp/pom.cpp)
+    set_target_properties(pom++-shared PROPERTIES OUTPUT_NAME pom++)
+    target_include_directories(pom++ PRIVATE .)
+    target_include_directories(pom++-shared PRIVATE .)
+    target_link_libraries(pom++ PRIVATE pom)
+    target_link_libraries(pom++-shared PRIVATE pom-shared)
+
+    # C++ Examples
+    add_executable(example++_read_conf cpp/examples/read_conf.cpp)
+    target_include_directories(example++_read_conf PRIVATE cpp)
+    target_link_libraries(example++_read_conf pom++)
+
+endif()
