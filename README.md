@@ -2,6 +2,29 @@
 
 C parser for [POM configuration language](https://pom.computer)
 
+## About
+
+libpom has
+
+- small size (~20KB code+data)
+- support for custom memory allocation
+- no dependencies other than libc
+
+## Building
+
+Build with
+
+```
+make -j`nproc`
+```
+
+Install with
+```
+sudo make install
+```
+
+You can also do `PROFILE=Debug make` to build with debug information.
+
 ## Basic usage
 
 ```c
@@ -24,6 +47,10 @@ int main(void) {
 	pom_conf_free(conf);
 }
 ```
+
+Assuming you have run `make install`, you just need to add `-l:libpom.a` (or `-lpom` to
+use the shared library) to your compiler flags.
+
 
 See `examples/` directory for more examples.
 

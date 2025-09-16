@@ -9,4 +9,7 @@ test: __build
 	valgrind --exit-on-first-error=yes --error-exitcode=1 --track-origins=yes \
 		--leak-check=full --show-leak-kinds=all $(BUILD_DIR)/tests
 
+install: __build
+	$(MAKE) -C $(BUILD_DIR) install
+
 .PHONY: __build test
