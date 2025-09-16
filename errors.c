@@ -18,6 +18,11 @@ enum error_id {
 	ERROR_EMPTY_KEY,
 	ERROR_REDEFINITION,
 	ERROR_NO_CLOSING_QUOTE,
+	ERROR_KEY_NOT_FOUND,
+	ERROR_INVALID_INT,
+	ERROR_INVALID_UINT,
+	ERROR_INVALID_FLOAT,
+	ERROR_INVALID_BOOL,
 	ERROR_COUNT,
 };
 
@@ -39,6 +44,11 @@ static const char *const error_messages_en[ERROR_COUNT] = {
 	[ERROR_EMPTY_KEY] = "Expected key name before =",
 	[ERROR_REDEFINITION] = "Re-definition of %s (previously defined on line %" PRIu64 ")",
 	[ERROR_NO_CLOSING_QUOTE] = "Missing closing %c",
+	[ERROR_KEY_NOT_FOUND] = "Key %s not found",
+	[ERROR_INVALID_INT] = "Value '%s' for %s is not a valid integer",
+	[ERROR_INVALID_UINT] = "Value '%s' for %s is not a valid (non-negative) integer",
+	[ERROR_INVALID_FLOAT] = "Value '%s' for %s is not a valid number",
+	[ERROR_INVALID_BOOL] = "Value '%s' for %s is invalid (want on/off/yes/no/true/false)",
 };
 
 
@@ -60,6 +70,11 @@ static const char *const error_messages_fr[ERROR_COUNT] = {
 	[ERROR_EMPTY_KEY] = "Nom de clé devrait précéder =",
 	[ERROR_REDEFINITION] = "Redéfinition de %s (définition précédente à ligne %" PRIu64 ")",
 	[ERROR_NO_CLOSING_QUOTE] = "Aucun %c fermant",
+	[ERROR_KEY_NOT_FOUND] = "Clé %s n'existe pas",
+	[ERROR_INVALID_INT] = "Valeur '%s' du clé %s n'est pas un nombre entier",
+	[ERROR_INVALID_UINT] = "Valeur '%s' du clé %s n'est pas un nombre entier (positif)",
+	[ERROR_INVALID_FLOAT] = "Valeur '%s' du clé %s n'est pas un nombre valide",
+	[ERROR_INVALID_BOOL] = "Valeur '%s' du clé %s est invalide (veut on/off/yes/no/true/false)",
 };
 
 static struct {

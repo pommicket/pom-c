@@ -11,9 +11,13 @@ endif()
 add_library(pom STATIC pom.c)
 add_library(pom-shared SHARED pom.c)
 set_target_properties(pom-shared PROPERTIES OUTPUT_NAME pom)
+
+# Tests
 add_executable(tests tests/errors.c tests/location.c tests/parsing.c tests/interpretation.c tests/main.c)
 target_include_directories(tests PRIVATE .)
 target_link_libraries(tests pom)
+
+# Examples
 add_executable(example_read_conf examples/read_conf.c)
 target_include_directories(example_read_conf PRIVATE .)
 target_link_libraries(example_read_conf pom)
@@ -24,6 +28,6 @@ add_executable(example_all_functions examples/all_functions.c)
 target_include_directories(example_all_functions PRIVATE .)
 target_link_libraries(example_all_functions pom)
 
+# Installation
 install(TARGETS pom pom-shared DESTINATION lib)
-install(FILES pom.pc DESTINATION lib)
 install(FILES pom.h DESTINATION include)
