@@ -170,8 +170,6 @@ struct parser {
 		size_t count;
 	} items;
 	bool
-		// last call to read_func returned <size
-		short_read,
 		// end-of-file reached
 		eof,
 		// memory allocation failed
@@ -446,22 +444,16 @@ static bool
 parser_read_to_buf(struct parser *parser, bool skip_bom) {
 	if (parser->eof) return false;
 	uint8_t utf8_state = parser->utf8_state;
-	if (parser->short_read) { // last read was short, so we're at EOF
-		// EOF reached.
-	eof:
+	char *buf = parser->buf;
+	size_t read_count = parser->read_func(parser->userdata, buf, sizeof parser->buf - 1);
+	parser->buf_pos = 0;
+	if (read_count == 0) {
 		if (utf8_state) {
 			parser_error(parser, ERROR_INVALID_UTF8);
 		}
 		parser->eof = true;
 		return false;
 	}
-	char *buf = parser->buf;
-	size_t read_count = parser->read_func(parser->userdata, buf, sizeof parser->buf - 1);
-	parser->buf_pos = 0;
-	if (read_count == 0)
-		goto eof;
-	if (read_count < sizeof parser->buf - 1)
-		parser->short_read = true;
 	if (parser->leftover_cr && buf[0] != '\n')
 		parser_error(parser, ERROR_ASCII_CONTROL, '\r');
 	size_t in = 0, out = 0;

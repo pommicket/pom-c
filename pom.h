@@ -138,9 +138,9 @@ typedef struct pom_settings {
 ///
 /// `read_func` will be passed the `userdata` pointer passed to this function,
 /// a buffer, and the length of that buffer (which will be nonzero).
-/// It must fill out the buffer as much as possible,
-/// and return the number of bytes read.
-/// A return value less than `len` indicates the end of the file was reached.
+/// It returns the number of bytes read, or 0 if the end of the file was reached.
+/// It can fill out as much or as little of the buffer as it wants —
+/// a short read count is not interpreted as the end of the file.
 /// `read_func` will not be called excessively/with lots of tiny reads—it's
 /// okay to do unbuffered reads in it.
 ///

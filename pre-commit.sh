@@ -1,7 +1,12 @@
 #!/bin/sh
 
 # Ensure no doxygen errors
-which doxygen >/dev/null 2>/dev/null && { doxygen || exit 1; }
+if which doxygen >/dev/null 2>/dev/null; then
+	doxygen || exit 1
+	cd cpp
+	doxygen || exit 1
+	cd ..
+fi
 
 make -j`nproc` test || exit 1
 
