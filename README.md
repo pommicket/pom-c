@@ -1,12 +1,15 @@
 # libpom
 
-C parser for [POM configuration language](https://pom.computer)
+C/C++ parser for [POM configuration language](https://pom.computer).
+
+This library is implemented in C, with C++-friendly bindings available as well.
+See dedicated C++ README [here](cpp/README.md).
 
 ## About
 
 libpom has
 
-- small size (~20KB code+data)
+- small size (~30KB code+data)
 - support for custom memory allocation
 - no dependencies other than libc
 
@@ -24,6 +27,18 @@ sudo make install
 ```
 
 You can also do `PROFILE=Debug make` to build with debug information.
+
+The `Makefile` creates a build directory and runs cmake for you by default.
+You can also do this manually for more control over cmake options:
+
+```
+mkdir special-build
+cd special-build
+# e.g. don't build C++ library, tests, or examples
+cmake -DLIBPOM_CXX=OFF -DLIBPOM_TESTS=OFF -DLIBPOM_EXAMPLES=OFF -DCMAKE_BUILD_TYPE=Release ..
+make -j`nproc`
+```
+
 
 ## Basic usage
 

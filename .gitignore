@@ -4,3 +4,4 @@ Release
 .cache
 build*
 compile_commands.json
+README.html
